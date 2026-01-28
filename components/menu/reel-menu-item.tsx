@@ -143,7 +143,7 @@ export function ReelMenuItem({
         if (isPlaying) {
           video.pause();
         } else {
-          video.play().catch(() => {});
+          video.play().catch(() => { });
         }
         setShowPlayIcon(true);
         if (playIconTimeoutRef.current) {
@@ -175,7 +175,7 @@ export function ReelMenuItem({
   // Render placeholder for non-nearby items
   if (!isNearby && !isActive) {
     return (
-      <div className="h-screen w-full snap-start snap-always relative flex items-center justify-center bg-black">
+      <div className="h-[100svh] w-full snap-start snap-always relative flex items-center justify-center bg-black">
         <div
           className="absolute inset-0 bg-cover bg-center blur-sm opacity-60"
           style={{ backgroundImage: `url(${item.posterUrl})` }}
@@ -188,7 +188,7 @@ export function ReelMenuItem({
   }
 
   return (
-    <div className="h-screen w-full snap-start snap-always relative overflow-hidden bg-black">
+    <div className="h-[100svh] w-full snap-start snap-always relative overflow-hidden bg-black">
       {/* Video Layer */}
       <video
         ref={videoRef}
@@ -249,7 +249,7 @@ export function ReelMenuItem({
       {/* Mute Toggle */}
       <button
         onClick={onToggleMute}
-        className="absolute top-4 right-4 z-30 bg-black/40 backdrop-blur-sm rounded-full p-2 text-white hover:bg-black/60 transition-colors"
+        className="absolute top-[calc(1rem+env(safe-area-inset-top))] right-4 z-30 bg-black/40 backdrop-blur-sm rounded-full p-2 text-white hover:bg-black/60 transition-colors"
         aria-label={isMuted ? "Ativar som" : "Desativar som"}
       >
         {isMuted ? (
@@ -260,7 +260,7 @@ export function ReelMenuItem({
       </button>
 
       {/* Right Action Buttons */}
-      <div className="absolute right-4 bottom-32 flex flex-col items-center gap-5 z-20">
+      <div className="absolute right-4 bottom-[calc(8rem+env(safe-area-inset-bottom))] flex flex-col items-center gap-5 z-20">
         <button
           onClick={() => onLike(item.id)}
           className="flex flex-col items-center gap-1 text-white"
@@ -334,7 +334,7 @@ export function ReelMenuItem({
       </div>
 
       {/* Bottom Info Overlay */}
-      <div className="absolute bottom-0 left-0 right-20 p-4 z-20">
+      <div className="absolute bottom-0 left-0 right-20 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] z-20">
         <div className="flex flex-wrap gap-2 mb-2">
           {item.tags.map((tag, index) => (
             <Badge

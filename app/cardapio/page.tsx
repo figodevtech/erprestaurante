@@ -267,7 +267,7 @@ export default function MenuReelsPage() {
   };
 
   return (
-    <main className="h-screen w-full overflow-hidden bg-black">
+    <main className="h-[100svh] w-full overflow-hidden bg-black">
       <div
         ref={containerRef}
         className="h-full w-full overflow-y-scroll snap-y snap-mandatory scrollbar-hide"

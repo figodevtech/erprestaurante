@@ -7,6 +7,13 @@ import './globals.css'
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  viewportFit: 'cover',
+}
+
 export const metadata: Metadata = {
   title: 'Cardápio | Restaurante',
   description: 'Explore nosso cardápio em formato de vídeo, estilo Reels. Descubra pratos incríveis com uma experiência imersiva.',
